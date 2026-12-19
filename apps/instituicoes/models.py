@@ -105,3 +105,67 @@ class Instituicao(models.Model):
 
     def __str__(self):
         return self.nome_fantasia
+
+
+
+class VinculoInstituicao(models.Model):
+
+    class Perfil(models.TextChoices):
+        ADMINISTRADOR = "ADMIN", "Administrador"
+        COLABORADOR = "COLAB", "Colaborador"
+
+    usuario = models.ForeignKey(
+        "usuarios.Usuario",
+        on_delete=models.PROTECT,
+        related_name="vinculos_instituicoes",
+        verbose_name="Usuário"
+    )
+
+    instituicao = models.ForeignKey(
+        Instituicao,
+        on_delete=models.PROTECT,
+        related_name="vinculos_usuarios",
+        verbose_name="Instituição"
+    )
+
+    perfil = models.CharField(
+        max_length=5,
+        choices=Perfil.choices,
+        default=Perfil.COLABORADOR,
+        verbose_name="Perfil"
+    )
+
+    ativo = models.BooleanField(
+        default=True,
+        verbose_name="Vínculo ativo"
+    )
+
+    criado_em = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name="Criado em"
+    )
+
+    atualizado_em = models.DateTimeField(
+        auto_now=True,
+        verbose_name="Atualizado em"
+    )
+
+    class Meta:
+        db_table = "vinculos_instituicoes"
+        verbose_name = "Vínculo com instituição"
+        verbose_name_plural = "Vínculos com instituições"
+        ordering = ["instituicao", "usuario"]
+
+        constraints = [
+            models.UniqueConstraint(
+                fields=["usuario", "instituicao"],
+                name="unique_usuario_instituicao"
+            )
+        ]
+
+    def __str__(self):
+        return (
+            f"{self.usuario.email} - "
+            f"{self.instituicao.nome_fantasia} "
+            f"({self.get_perfil_display()})"
+        )

@@ -1,6 +1,7 @@
 
 from django.contrib import admin
-from .models import Instituicao
+
+from .models import Instituicao, VinculoInstituicao
 
 
 @admin.register(Instituicao)
@@ -28,9 +29,7 @@ class InstituicaoAdmin(admin.ModelAdmin):
         "cnpj",
     )
 
-    ordering = (
-        "nome_fantasia",
-    )
+    ordering = ("nome_fantasia",)
 
     readonly_fields = (
         "criada_em",
@@ -45,14 +44,9 @@ class InstituicaoAdmin(admin.ModelAdmin):
                 "cnpj",
             )
         }),
-
         ("Contato", {
-            "fields": (
-                "email",
-                "telefone",
-            )
+            "fields": ("email", "telefone")
         }),
-
         ("Endereço", {
             "fields": (
                 "cep",
@@ -64,7 +58,6 @@ class InstituicaoAdmin(admin.ModelAdmin):
                 "estado",
             )
         }),
-
         ("Controle", {
             "fields": (
                 "ativa",
@@ -72,4 +65,41 @@ class InstituicaoAdmin(admin.ModelAdmin):
                 "atualizada_em",
             )
         }),
+    )
+
+
+@admin.register(VinculoInstituicao)
+class VinculoInstituicaoAdmin(admin.ModelAdmin):
+
+    list_display = (
+        "id",
+        "usuario",
+        "instituicao",
+        "perfil",
+        "ativo",
+        "criado_em",
+    )
+
+    list_filter = (
+        "perfil",
+        "ativo",
+        "instituicao",
+    )
+
+    search_fields = (
+        "usuario__email",
+        "instituicao__nome_fantasia",
+        "instituicao__cnpj",
+    )
+
+    ordering = ("instituicao", "usuario")
+
+    readonly_fields = (
+        "criado_em",
+        "atualizado_em",
+    )
+
+    autocomplete_fields = (
+        "usuario",
+        "instituicao",
     )
