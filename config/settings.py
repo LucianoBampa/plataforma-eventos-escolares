@@ -40,6 +40,7 @@ INSTALLED_APPS = [
 
     # Aplicações do projeto
     'apps.usuarios',
+    'apps.instituicoes',
 ]
 
 
