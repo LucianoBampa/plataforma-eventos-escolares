@@ -41,6 +41,8 @@ INSTALLED_APPS = [
     # Aplicações do projeto
     'apps.usuarios',
     'apps.instituicoes',
+    'apps.pessoas',
+    'apps.responsaveis',
 ]
 
 
@@ -176,3 +178,9 @@ EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 # ============================================================
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+LOGIN_URL = 'login'
+
+LOGIN_REDIRECT_URL = 'selecionar_instituicao'
+
+LOGOUT_REDIRECT_URL = 'login'
