@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'apps.pessoas',
     'apps.responsaveis',
     'apps.alunos',
+    "apps.matriculas",
 ]
 
 
