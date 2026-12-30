@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     'apps.alunos',
     "apps.matriculas",
     "apps.academico",
+    "apps.saude",
 ]
 
 
@@ -167,6 +168,14 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 MEDIA_URL = 'media/'
 
 MEDIA_ROOT = BASE_DIR / 'media'
+
+# Armazenamento privado de documentos de saúde
+PRIVATE_HEALTH_ROOT = Path(
+    os.environ.get(
+        "PRIVATE_HEALTH_ROOT",
+        BASE_DIR.parent / "private_storage" / "saude",
+    )
+).resolve()
 
 
 # ============================================================
